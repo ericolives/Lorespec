@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorespex.io</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --mint: #5bc8b4;
+  --mint-dark: #248d7b;
+  --mint-light: #e5f8f3;
+  --bg: #f7fbfa;
+  --white: #ffffff;
+  --text: #243b37;
+  --muted: #91a49f;
+  --border: #eaf1ef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav {
+  max-width: 1150px;
+  height: 75px;
+  padding: 0 22px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--mint-dark);
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--mint);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--mint-dark);
+}
+
+.nav-right a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.avatar-small {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 22px 70px;
+}
+
+.hero {
+  min-height: 220px;
+  padding: 40px;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 85% 15%, #ffffffa8 0 8%, transparent 9%),
+    linear-gradient(120deg,#b7eee1,#e5f8f3 65%,#d1f1e9);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffffffa8;
+  color: var(--mint-dark);
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(30px,5vw,48px);
+  color: #246e64;
+  letter-spacing: -1.5px;
+  margin-bottom: 9px;
+}
+
+.hero p {
+  color: #527e73;
+  font-size: 15px;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.hero-decoration {
+  position: absolute;
+  right: 50px;
+  bottom: -55px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: #ffffff45;
+}
+
+.hero-decoration:after {
+  content: '✦';
+  position: absolute;
+  font-size: 130px;
+  color: #ffffffa0;
+  left: 45px;
+  top: 22px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 36px 0 17px;
+}
+
+.section-head h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+}
+
+.section-head small {
+  color: var(--muted);
+}
+
+.people {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 5px 2px 12px;
+}
+
+.person {
+  flex: 0 0 82px;
+  text-align: center;
+  background: none;
+  border: 0;
+  color: var(--text);
+}
+
+.person img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 3px;
+  border: 2px solid var(--mint);
+  transition: .2s;
+}
+
+.person:hover img {
+  transform: scale(1.06);
+}
+
+.person span {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.filter {
+  padding: 10px 19px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: white;
+  color: #718780;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--mint-dark);
+  color: white;
+  border-color: var(--mint-dark);
+}
+
+.feed {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 23px;
+  margin-top: 20px;
+}
+
+.post {
+  background: white;
+  border-radius: 19px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.post:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #276c5b12;
+}
+
+.post-image-wrap {
+  position: relative;
+  background: #e0f1ec;
+  overflow: hidden;
+}
+
+.post-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: transform .4s;
+}
+
+.post:hover .post-image {
+  transform: scale(1.025);
+}
+
+.post-content {
+  padding: 17px;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.post-author img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-author strong {
+  font-size: 14px;
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.post-caption {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #536b65;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 13px;
+}
+
+.action {
+  background: none;
+  border: none;
+  color: #829791;
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.action span {
+  font-size: 19px;
+}
+
+.action.liked {
+  color: #e36e86;
+}
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 45px;
+  color: var(--muted);
+  background: white;
+  border-radius: 18px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 15px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #10221fdc;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 35px;
+}
+
+@media(max-width:650px) {
+  .nav {
+    height: 65px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .nav-right a {
+    display: none;
+  }
+
+  .container {
+    padding: 20px 14px 45px;
+  }
+
+  .hero {
+    min-height: 190px;
+    padding: 27px 22px;
+  }
+
+  .hero-decoration {
+    right: -90px;
+  }
+
+  .feed {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .post-image {
+    aspect-ratio: 4/3;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">lorespex<span>.io</span></div>
+
+    <div class="nav-right">
+      <a href="#inicio">Início</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#amigos">Amigos</a>
+      <img class="avatar-small"
+      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"
+      alt="Perfil">
+    </div>
+  </nav>
+</header>
+
+<main class="container" id="inicio">
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">NOSSO CANTINHO NA INTERNET</span>
+      <h1>Momentos que ficam.</h1>
+      <p>
+        Um lugar para reunir nossas viagens,
+        aventuras, amizades e histórias.
+      </p>
+    </div>
+    <div class="hero-decoration"></div>
+  </section>
+
+  <section id="amigos">
+    <div class="section-head">
+      <h2>Nossa galera</h2>
+      <small>Conheça a turma</small>
+    </div>
+
+    <div class="people" id="people"></div>
+  </section>
+
+  <section id="galeria">
+    <div class="section-head">
+      <h2>Explorar momentos</h2>
+      <small id="postCount"></small>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="feed" id="feed"></div>
+  </section>
+
+</main>
+
+<footer>
+  LORESPEX.IO · FEITO COM CARINHO PARA NOSSA GALERA
+</footer>
+
+<div class="modal" id="modal">
+  <button class="close" id="closeModal">×</button>
+  <img id="modalImage" src="" alt="Foto ampliada">
+</div>
+
+<script>
+
+// ===================================
+// CADASTRE OS AMIGOS NESTA LISTA
+// ===================================
+
+const people = [
+  {
+    name: "Eric",
+    photo: "fotos/eric.jpg"
+  },
+  {
+    name: "Amigo 1",
+    photo: "fotos/amigo1.jpg"
+  },
+  {
+    name: "Amigo 2",
+    photo: "fotos/amigo2.jpg"
+  },
+  {
+    name: "Amigo 3",
+    photo: "fotos/amigo3.jpg"
+  }
+];
+
+// ===================================
+// COLOQUE AS FOTOS E LEGENDAS AQUI
+// ===================================
+
+const posts = [
+  {
+    user: "Eric",
+    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000",
+    caption: "Conhecendo lugares novos e colecionando histórias. 🌎",
+    date: "29/12/2026"
+  },
+  {
+    user: "Amigo 1",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000",
+    caption: "Um lugar que merece ser lembrado. 📸",
+    date: "28/12/2026"
+  },
+  {
+    user: "Amigo 2",
+    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000",
+    caption: "Mais uma aventura para a conta!",
+    date: "27/12/2026"
+  },
+  {
+    user: "Amigo 3",
+    image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000",
+    caption: "Dias incríveis e paisagens inesquecíveis.",
+    date: "26/12/2026"
+  }
+];
+
+let selected = "Todos";
+const liked = new Set();
+
+const peopleArea = document.getElementById("people");
+const filtersArea = document.getElementById("filters");
+const feedArea = document.getElementById("feed");
+
+function renderPeople() {
+  peopleArea.innerHTML = "";
+
+  people.forEach(person => {
+    const button = document.createElement("button");
+    button.className = "person";
+
+    const img = document.createElement("img");
+    img.src = person.photo;
+    img.alt = person.name;
+
+    const name = document.createElement("span");
+    name.textContent = person.name;
+
+    button.append(img, name);
+    button.onclick = () => select(person.name);
+
+    peopleArea.appendChild(button);
+  });
+}
+
+function renderFilters() {
+  filtersArea.innerHTML = "";
+
+  const names = ["Todos", ...people.map(p => p.name)];
+
+  names.forEach(name => {
+    const button = document.createElement("button");
+
+    button.className =
+      "filter " + (selected === name ? "active" : "");
+
+    button.textContent = name;
+
+    button.onclick = () => select(name);
+
+    filtersArea.appendChild(button);
+  });
+}
+
+function select(name) {
+  selected = name;
+  renderFilters();
+  renderFeed();
+
+  document.getElementById("galeria")
+    .scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderFeed() {
+  feedArea.innerHTML = "";
+
+  const visible = posts.filter(post =>
+    selected === "Todos" || post.user === selected
+  );
+
+  document.getElementById("postCount").textContent =
+    visible.length + (visible.length === 1
+    ? " publicação" : " publicações");
+
+  if (!visible.length) {
+    feedArea.innerHTML =
+      '<div class="empty">Nenhuma foto encontrada.</div>';
+    return;
+  }
+
+  visible.forEach((post, index) => {
+    const person = people.find(p => p.name === post.user);
+    if (!person) return;
+
+    const card = document.createElement("article");
+    card.className = "post";
+
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "post-image-wrap";
+
+    const image = document.createElement("img");
+    image.className = "post-image";
+    image.src = post.image;
+    image.alt = post.caption;
+    image.loading = "lazy";
+
+    image.onclick = () => openImage(post.image);
+
+    imageWrap.appendChild(image);
+
+    const content = document.createElement("div");
+    content.className = "post-content";
+
+    const author = document.createElement("div");
+    author.className = "post-author";
+
+    const avatar = document.createElement("img");
+    avatar.src = person.photo;
+    avatar.alt = "";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = post.user;
+
+    const date = document.createElement("div");
+    date.className = "post-date";
+    date.textContent = post.date;
+
+    details.append(name, date);
+    author.append(avatar, details);
+
+    const caption = document.createElement("p");
+    caption.className = "post-caption";
+    caption.textContent = post.caption;
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    const like = document.createElement("button");
+    like.className = "action";
+
+    const key = post.user + "-" + index;
+
+    function updateLike() {
+      const active = liked.has(key);
+      like.classList.toggle("liked", active);
+      like.innerHTML = active
+        ? "<span>♥</span> Curtido"
+        : "<span>♡</span> Curtir";
+    }
+
+    updateLike();
+
+    like.onclick = () => {
+      if (liked.has(key)) liked.delete(key);
+      else liked.add(key);
+      updateLike();
+    };
+
+    const photoLabel = document.createElement("span");
+    photoLabel.className = "action";
+    photoLabel.innerHTML = "<span>▣</span> Foto";
+
+    actions.append(like, photoLabel);
+    content.append(author, caption, actions);
+    card.append(imageWrap, content);
+
+    feedArea.appendChild(card);
+  });
+}
+
+function openImage(src) {
+  document.getElementById("modalImage").src = src;
+  document.getElementById("modal").classList.add("open");
+}
+
+document.getElementById("closeModal").onclick = () => {
+  document.getElementById("modal").classList.remove("open");
+};
+
+document.getElementById("modal").onclick = event => {
+  if (event.target.id === "modal") {
+    document.getElementById("modal").classList.remove("open");
+  }
+};
+
+renderPeople();
+renderFilters();
+renderFeed();
+
+</script>
+
+</body>
+</html>
